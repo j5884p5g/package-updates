@@ -1,46 +1,43 @@
 name: Node.js - Build and Test
-
-on:
+'on':
   push:
     branches-ignore:
-      - 'dependabot/**'
-    paths: 
-      - nodejs/**
-      - .github/workflows/nodejs_build.yml
-
+    - dependabot/**
+    paths:
+    - nodejs/**
+    - .github/workflows/nodejs_build.yml
 jobs:
   build_and_test:
     name: Build and Test
-
-    runs-on: ubuntu-20.04
-
+    runs-on: ubuntu-latest
     steps:
-      - name: Display Context
-        uses: actions/github-script@v3
-        with:
-          script: |
-            core.startGroup('Context');
-            core.info(`Event: ${context.eventName}`);
-            core.info(`Payload:`);
-            core.info(JSON.stringify(context.payload, null, 2));
-            core.endGroup();
+    - name: Display Context
+      uses: actions/github-script@v3
+      with:
+        script: 'core.startGroup(''Context'');
 
-      - name: Checkout
-        uses: actions/checkout@v2
+          core.info(`Event: ${context.eventName}`);
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: '12.x'
-          registry-url: https://npm.pkg.github.com
-          scope: '@octodemo'
+          core.info(`Payload:`);
 
-      - name: npm ci
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.OCTODEMO_OCTODEMOBOT_GHPR_TOKEN }}
-        working-directory: nodejs
-        run: npm ci
+          core.info(JSON.stringify(context.payload, null, 2));
 
-      - name: npm test
-        working-directory: nodejs
-        run: npm test
+          core.endGroup();
+
+          '
+    - name: Checkout
+      uses: actions/checkout@v2
+    - name: Setup Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: 12.x
+        registry-url: https://npm.pkg.github.com
+        scope: '@octodemo'
+    - name: npm ci
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.OCTODEMO_OCTODEMOBOT_GHPR_TOKEN }}
+      working-directory: nodejs
+      run: npm ci
+    - name: npm test
+      working-directory: nodejs
+      run: npm test
